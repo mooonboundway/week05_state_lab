@@ -25,16 +25,17 @@ class TaskPage extends StatefulWidget {
 class _TaskPageState extends State<TaskPage> {
   final List<String> _titles = ['5주차 강의 복습', '상태 흐름도 작성'];
 
-  // TODO(AC1): 두 항목의 완료 여부를 false로 시작하는 상태로 보관한다.
-  // 예: final List<bool> _done = [false, false];
+  // AC1: 두 항목의 완료 여부(원본 상태)
+  final List<bool> _done = [false, false];
 
-  int get _remaining {
-    // TODO(AC3): 완료되지 않은 항목의 수를 원본 상태에서 계산한다.
-    return 2;
-  }
+  // AC3: 남은 수는 저장하지 않고 원본 상태에서 계산
+  int get _remaining => _done.where((done) => !done).length;
 
+  // AC2: 해당 항목의 완료 여부를 뒤집고 화면 갱신
   void _toggleDone(int index) {
-    // TODO(AC2): setState 안에서 해당 항목의 완료 여부를 뒤집는다.
+    setState(() {
+      _done[index] = !_done[index];
+    });
   }
 
   @override
@@ -50,11 +51,13 @@ class _TaskPageState extends State<TaskPage> {
           for (var i = 0; i < _titles.length; i++)
             Card(
               child: ListTile(
+                leading: Icon(_done[i]
+                    ? Icons.check_circle
+                    : Icons.radio_button_unchecked),
                 title: Text(_titles[i]),
-                // TODO(AC2): 완료 여부에 따라 아이콘과 버튼 문구를 바꾼다.
                 trailing: TextButton(
                   onPressed: () => _toggleDone(i),
-                  child: const Text('완료'),
+                  child: Text(_done[i] ? '취소' : '완료'),
                 ),
               ),
             ),
