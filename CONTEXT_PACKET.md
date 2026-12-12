@@ -3,16 +3,17 @@
 ## 목표와 현재 상태
 
 - 목표: 두 할 일의 완료·취소가 카드와 남은 수에 함께 반영된다.
-- 현재 상태(구현 전): lib/main.dart에 TaskPage(StatefulWidget), 제목 두 개(_titles), 카드 두 개, "완료" 버튼, _toggleDone(index) 함수가 있다. 완료 여부 상태는 없고, _toggleDone은 비어 있으며, _remaining은 숫자 2를 그대로 돌려준다.
+- 구현 전 상태: lib/main.dart에 TaskPage(StatefulWidget), 제목 두 개(_titles), 카드 두 개, "완료" 버튼, 빈 _toggleDone(index)이 있었고 _remaining은 숫자 2를 그대로 돌려주었다.
+- 현재 상태(구현 후): _done이 원본 상태이고, _toggleDone이 setState 안에서 값을 뒤집으며, _remaining은 _done에서 계산한다. 아이콘과 버튼 글자는 _done에 따라 바뀐다.
 - 상태 소유자와 이유: _TaskPageState. 카드와 남은 수가 같은 완료 여부를 봐야 해서, 둘을 모두 가진 화면이 기억한다.
 
 ## 이번 작업에 필요한 자료
 
 | 자료 | 이번 작업에 필요한 이유 | 확인한 사실 |
 |---|---|---|
-| lib/main.dart | 실제 화면·상태·TODO를 확인 | TODO(AC1)~TODO(AC3)이 비어 있고 버튼 글자는 "완료" 하나다 |
+| lib/main.dart | 실제 화면·상태·TODO를 확인 | 구현 전에는 TODO(AC1)~TODO(AC3)이 비어 있었고, 구현 후 세 항목을 채움 |
 | STATE_CONTEXT_MAP.md | 원본 상태와 영향 범위를 확인 | 완료 여부는 원본, 남은 수는 계산값이다 |
-| Flutter State.setState 문서 | 갱신 알림의 API 계약을 확인 | 미확인(아직 읽지 않음) |
+| Flutter State.setState 문서 | 갱신 알림의 API 계약을 확인 | 미확인(읽지 않음) |
 
 관련 없는 파일을 제외한 이유: 이번 기능은 화면의 상태만 바꾸고 새 패키지를 쓰지 않으므로, android·ios·web 같은 실행 환경 폴더와 pubspec.yaml은 제외했다.
 새 오류가 다른 파일을 가리킬 때 범위를 넓히는 기준: 오류 메시지가 다른 파일을 가리키면 그 파일만 추가로 읽는다.
@@ -37,8 +38,8 @@
 
 ## 다음 작업을 위한 인계
 
-- 완료한 AC: 없음(구현 전)
-- 아직 미확인 또는 실패한 AC: AC1~AC3 미구현
+- 완료한 AC: AC1, AC2, AC3 (2026-12-12 에뮬레이터에서 확인)
+- 아직 미확인 또는 실패한 AC: AC1~AC3 중 없음. setState 공식 문서는 미확인, 자동 테스트는 없음
 - 선택한 상태 소유자와 근거: _TaskPageState, 카드와 남은 수가 같은 값을 쓴다
-- 증거 파일과 분석 결과 위치: 화면 캡처는 evidence/ 예정, 구현 전 flutter analyze는 No issues found
-- 다음 한 행동: Antigravity IDE에서 요청 A와 요청 B로 수정 계획 비교
+- 증거 파일과 분석 결과 위치: evidence/ 화면 캡처, evidence/analyze.txt (No issues found)
+- 다음 한 행동: 이 기능을 다시 수정할 때 lib/main.dart, STATE_CONTEXT_MAP.md, 이 파일을 먼저 읽는다
